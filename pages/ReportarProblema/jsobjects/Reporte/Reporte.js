@@ -62,6 +62,7 @@ export default {
 				REOPENED: 'Reabierto',
 			};
 			await storeValue('ultimoTicket', {
+				id: ticket.id,
 				code: ticket.code,
 				status: ticket.status,
 				statusLabel: estados[ticket.status] || 'Registrado',
@@ -69,6 +70,9 @@ export default {
 				capturas: (ticket.evidences || []).length,
 			});
 			showAlert(`Registramos tu incidente ${ticket.code}.`, 'success');
+			closeModal(ModalProcesando.name);
+			navigateTo('DiagnosticoAutoservicio', { ticketId: ticket.id }, 'SAME_WINDOW');
+			return;
 		} catch (e) {
 			if (this.esCodigo(RegisterTicketQuery, 401) || this.esCodigo(RefreshQuery, 401)) {
 				return Sesion.expulsar('Tu sesión expiró. Vuelve a iniciar sesión.');

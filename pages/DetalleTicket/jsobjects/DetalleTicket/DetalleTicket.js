@@ -102,7 +102,13 @@ export default {
   },
 
   tieneAutoservicio() {
-    return TicketQuery.data?.status === 'SELF_SERVICE_PROPOSED';
+    return TicketQuery.data?.status === 'SELF_SERVICE_PROPOSED' && !!TicketQuery.data?.self_service_recommendation;
+  },
+
+  abrirAutoservicio() {
+    const id = this.ticketId();
+    if (!id) return;
+    navigateTo('DiagnosticoAutoservicio', { ticketId: id }, 'SAME_WINDOW');
   },
 
   estaResuelto() {
@@ -110,10 +116,8 @@ export default {
   },
 
   respuesta() {
-    const d = DiagnosticoQuery.data;
-    if (!d) return {};
-    if (d.manual_response) return { summary: 'Respuesta de soporte', steps: [d.manual_response] };
-    return d.final_answer || d.ai_answer || {};
+    const rec = TicketQuery.data?.self_service_recommendation;
+    return rec || {};
   },
 
   pasosTexto() {
@@ -124,9 +128,9 @@ export default {
   },
 
   fuentesTexto() {
-    const fuentes = DiagnosticoQuery.data?.ai_answer?.sources || [];
+    const fuentes = TicketQuery.data?.self_service_recommendation?.sources || [];
     if (!fuentes.length) return '';
-    return 'Fuentes consultadas:<br/>' + fuentes.map(f => `[${f.reference}] ${f.citation}`).join('<br/>');
+    return 'Fuentes consultadas:<br/>' + fuentes.map(f => `[${f.reference}] ${f.document_title} — ${f.citation}`).join('<br/>');
   },
 
   bitacora() {
@@ -340,11 +344,25 @@ export default {
   },
 
   async aceptarSolucion() {
-    await this.cambiarEstado('RESOLVED', 'El colaborador confirmó que la solución de autoservicio resolvió su incidente', '¡Excelente! Tu ticket quedó marcado como resuelto.');
+    try {
+      await this.ejecutar(AceptarAutoservicioQuery, { id: this.ticketId() });
+      showAlert('¡Excelente! Tu ticket quedó marcado como resuelto.', 'success');
+      await this.cargar();
+    } catch (e) {
+      if (this.esCodigo(AceptarAutoservicioQuery, 401)) return Sesion.expulsar('Tu sesión expiró. Vuelve a iniciar sesión.');
+      showAlert(this.detalle(AceptarAutoservicioQuery, 'No pudimos confirmar la solución de autoservicio.'), 'warning');
+    }
   },
 
   async rechazarSolucion() {
-    await this.cambiarEstado('PENDING_ASSIGNMENT', 'La solución de autoservicio no resolvió el incidente; solicita atención de un analista', 'Derivamos tu ticket a la cola de analistas de soporte.');
+    try {
+      await this.ejecutar(RechazarAutoservicioQuery, { id: this.ticketId(), body: { reason: null } });
+      showAlert('Derivamos tu ticket al equipo de soporte.', 'info');
+      await this.cargar();
+    } catch (e) {
+      if (this.esCodigo(RechazarAutoservicioQuery, 401)) return Sesion.expulsar('Tu sesión expiró. Vuelve a iniciar sesión.');
+      showAlert(this.detalle(RechazarAutoservicioQuery, 'No pudimos derivar tu ticket a soporte.'), 'warning');
+    }
   },
 
   async confirmarCierre() {
