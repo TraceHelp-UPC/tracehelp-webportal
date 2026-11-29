@@ -1,0 +1,38 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 6,
+  "boxShadow": "none",
+  "buttonColor": "#475569",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "cog",
+  "iconSize": 20,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "e79843c77f",
+  "leftColumn": 38,
+  "minWidth": 50,
+  "needsErrorInfo": false,
+  "onClick": "{{Notificaciones.abrirPreferencias();}}",
+  "parentId": "ydccs13mxd",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 41,
+  "topRow": 2,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "36634c2ba6",
+  "widgetName": "BtnPreferenciasNotif",
+  "tooltip": "Preferencias de notificación"
+}

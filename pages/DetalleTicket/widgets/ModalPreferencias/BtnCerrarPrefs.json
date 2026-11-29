@@ -1,0 +1,37 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "#475569",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "cross",
+  "iconSize": 20,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "7ff7ba4921",
+  "leftColumn": 58,
+  "minWidth": 50,
+  "needsErrorInfo": false,
+  "onClick": "{{closeModal(ModalPreferencias.name);}}",
+  "parentId": "1b789d64be",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "topRow": 1,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "6fae0f20a0",
+  "widgetName": "BtnCerrarPrefs"
+}

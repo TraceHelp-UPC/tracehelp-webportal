@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6aeb2fec668f2711775d68e9_006f9977-8353-4269-be4c-558515b4aa33",
+  "id": "DetalleTicket_Notificaciones",
+  "unpublishedCollection": {
+    "name": "Notificaciones",
+    "pageId": "DetalleTicket",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

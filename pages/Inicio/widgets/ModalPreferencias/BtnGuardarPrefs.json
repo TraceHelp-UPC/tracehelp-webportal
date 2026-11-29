@@ -1,0 +1,46 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 26,
+  "boxShadow": "none",
+  "buttonColor": "#2563EB",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{GuardarPreferenciasQuery.isLoading}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "e1a0cb58f2",
+  "leftColumn": 45,
+  "minWidth": 120,
+  "needsErrorInfo": false,
+  "onClick": "{{Notificaciones.guardarPreferencias();}}",
+  "parentColumnSpace": 10,
+  "parentId": "d2d4f1d110",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Guardar",
+  "topRow": 22,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "18791de079",
+  "widgetName": "BtnGuardarPrefs"
+}
