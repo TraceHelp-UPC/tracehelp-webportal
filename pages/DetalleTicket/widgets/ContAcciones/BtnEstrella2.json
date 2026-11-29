@@ -3,18 +3,18 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 27,
   "boxShadow": "none",
-  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
-  "buttonVariant": "PRIMARY",
+  "buttonColor": "{{DetalleTicket.colorEstrella(2)}}",
+  "buttonVariant": "SECONDARY",
   "disabledWhenInvalid": false,
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
     },
     {
-      "key": "isVisible"
+      "key": "buttonColor"
     },
     {
-      "key": "buttonColor"
+      "key": "isVisible"
     }
   ],
   "dynamicTriggerPathList": [
@@ -25,13 +25,13 @@
   "isDefaultClickDisabled": true,
   "isDisabled": false,
   "isLoading": false,
-  "isVisible": "{{DetalleTicket.estaResuelto()}}",
-  "key": "0ade25c137",
-  "leftColumn": 3,
-  "minWidth": 120,
+  "isVisible": "{{DetalleTicket.puedeCalificar()}}",
+  "key": "8a0ea9c9fb",
+  "leftColumn": 15,
+  "minWidth": 40,
   "needsErrorInfo": false,
-  "onClick": "{{DetalleTicket.confirmarCierre();}}",
-  "parentColumnSpace": 17.9375,
+  "onClick": "{{DetalleTicket.seleccionarEstrellas(2);}}",
+  "parentColumnSpace": 5.025390625,
   "parentId": "6rgv1mz3t4",
   "parentRowSpace": 10,
   "placement": "CENTER",
@@ -39,11 +39,11 @@
   "renderMode": "CANVAS",
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
-  "rightColumn": 61,
-  "text": "Confirmar cierre del ticket",
+  "rightColumn": 26,
+  "text": "★",
   "topRow": 23,
   "type": "BUTTON_WIDGET",
   "version": 1,
-  "widgetId": "d989bdba0c",
-  "widgetName": "BtnConfirmarCierre"
+  "widgetId": "006cfaef74",
+  "widgetName": "BtnEstrella2"
 }

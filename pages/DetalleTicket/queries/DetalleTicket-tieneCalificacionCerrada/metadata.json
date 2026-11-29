@@ -1,25 +1,12 @@
 {
-  "gitSyncId": "6aeb2fec668f2711775d68e9_1038731d-1c9d-4938-b70e-2007e2b74be9",
-  "id": "DetalleTicket_DetalleTicket.cambiarEstado",
+  "gitSyncId": "6aeb2fec668f2711775d68e9_2d9469f7-8d63-42cf-a17a-354786677348",
+  "id": "DetalleTicket_DetalleTicket.tieneCalificacionCerrada",
   "pluginId": "js-plugin",
   "pluginType": "JS",
   "unpublishedAction": {
     "actionConfiguration": {
       "encodeParamsToggle": true,
-      "jsArguments": [
-        {
-          "name": "targetStatus"
-        },
-        {
-          "name": "reason"
-        },
-        {
-          "name": "msgExito"
-        },
-        {
-          "name": "modal"
-        }
-      ],
+      "jsArguments": [],
       "paginationType": "NONE",
       "timeoutInMillisecond": 10000
     },
@@ -35,8 +22,8 @@
         "key": "body"
       }
     ],
-    "fullyQualifiedName": "DetalleTicket.cambiarEstado",
-    "name": "cambiarEstado",
+    "fullyQualifiedName": "DetalleTicket.tieneCalificacionCerrada",
+    "name": "tieneCalificacionCerrada",
     "pageId": "DetalleTicket",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false

@@ -1,6 +1,6 @@
 {
-  "gitSyncId": "6aeb2fec668f2711775d68e9_6beb8c09-ad16-4886-a5ce-e616b90b138a",
-  "id": "DetalleTicket_DetalleTicket.confirmarCierre",
+  "gitSyncId": "6aeb2fec668f2711775d68e9_ca9eda8b-bfb6-4b78-9aed-a8b13b2d6437",
+  "id": "DetalleTicket_DetalleTicket.resumenEstrellas",
   "pluginId": "js-plugin",
   "pluginType": "JS",
   "unpublishedAction": {
@@ -22,8 +22,8 @@
         "key": "body"
       }
     ],
-    "fullyQualifiedName": "DetalleTicket.confirmarCierre",
-    "name": "confirmarCierre",
+    "fullyQualifiedName": "DetalleTicket.resumenEstrellas",
+    "name": "resumenEstrellas",
     "pageId": "DetalleTicket",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false

@@ -1,14 +1,17 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 32,
+  "bottomRow": 27,
   "boxShadow": "none",
-  "buttonColor": "#EF4444",
+  "buttonColor": "{{DetalleTicket.colorEstrella(5)}}",
   "buttonVariant": "SECONDARY",
   "disabledWhenInvalid": false,
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "buttonColor"
     },
     {
       "key": "isVisible"
@@ -22,13 +25,13 @@
   "isDefaultClickDisabled": true,
   "isDisabled": false,
   "isLoading": false,
-  "isVisible": "{{DetalleTicket.estaResuelto()}}",
-  "key": "6fa61eb52c",
-  "leftColumn": 3,
-  "minWidth": 120,
+  "isVisible": "{{DetalleTicket.puedeCalificar()}}",
+  "key": "fe1edf4bec",
+  "leftColumn": 51,
+  "minWidth": 40,
   "needsErrorInfo": false,
-  "onClick": "{{DetalleTicket.abrirReabrir();}}",
-  "parentColumnSpace": 17.9375,
+  "onClick": "{{DetalleTicket.seleccionarEstrellas(5);}}",
+  "parentColumnSpace": 5.025390625,
   "parentId": "6rgv1mz3t4",
   "parentRowSpace": 10,
   "placement": "CENTER",
@@ -37,10 +40,10 @@
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
   "rightColumn": 61,
-  "text": "Reabrir ticket",
-  "topRow": 28,
+  "text": "★",
+  "topRow": 23,
   "type": "BUTTON_WIDGET",
   "version": 1,
-  "widgetId": "f1ac4ab597",
-  "widgetName": "BtnReabrir"
+  "widgetId": "90b1f28f06",
+  "widgetName": "BtnEstrella5"
 }

@@ -45,6 +45,7 @@ export default {
   },
 
   async cargar() {
+    await storeValue('calificacionEstrellas', 0);
     const id = this.ticketId();
     try {
       await this.ejecutar(TicketQuery, { id });
@@ -327,20 +328,64 @@ export default {
     await this.cargarMensajes();
   },
 
-  async cambiarEstado(targetStatus, reason, msgExito, modal) {
-    try {
-      await this.ejecutar(CambiarEstadoQuery, {
-        id: this.ticketId(),
-        body: { status: targetStatus, reason: (reason || '').trim() || null },
-      });
-      if (modal) closeModal(modal);
-      showAlert(msgExito, 'success');
-    } catch (e) {
-      if (this.esCodigo(CambiarEstadoQuery, 401)) return Sesion.expulsar('Tu sesión expiró. Vuelve a iniciar sesión.');
-      showAlert(this.detalle(CambiarEstadoQuery, 'No pudimos actualizar el estado del ticket.'), 'warning');
-      return;
+  puedeCalificar() {
+    const t = TicketQuery.data;
+    const u = appsmith.store.user;
+    return t?.status === 'RESOLVED' && (!u?.id || t.reporter_id === u.id);
+  },
+
+  tieneCalificacionCerrada() {
+    return TicketQuery.data?.status === 'CLOSED' && !!TicketQuery.data?.latest_rating;
+  },
+
+  tituloAcciones() {
+    if (this.puedeCalificar()) return '¿Se resolvió tu problema?';
+    if (this.tieneCalificacionCerrada()) return 'Tu calificación';
+    if (this.tieneAutoservicio()) return 'Solución sugerida';
+    return 'Estado de tu solicitud';
+  },
+
+  textoAyudaAcciones() {
+    if (this.tieneAutoservicio()) {
+      return 'Revisa la solución sugerida y cuéntanos si resolvió tu problema.';
     }
-    await this.cargar();
+    if (this.puedeCalificar()) {
+      return 'Califica la solución recibida. 1–2 estrellas reabren tu ticket con prioridad alta. Si no confirmas, se cerrará automáticamente en 72 h.';
+    }
+    if (this.tieneCalificacionCerrada()) {
+      return 'Gracias por evaluar la atención recibida.';
+    }
+    if (TicketQuery.data?.status === 'CLOSED') {
+      return 'Este ticket fue cerrado definitivamente.';
+    }
+    return 'Aquí aparecerán las acciones disponibles cuando tu ticket tenga una solución.';
+  },
+
+  estrellasSeleccionadas() {
+    return Number(appsmith.store.calificacionEstrellas || 0);
+  },
+
+  seleccionarEstrellas(n) {
+    return storeValue('calificacionEstrellas', Number(n));
+  },
+
+  colorEstrella(n) {
+    return this.estrellasSeleccionadas() >= Number(n) ? '#F59E0B' : '#CBD5E1';
+  },
+
+  resumenEstrellas() {
+    const n = this.estrellasSeleccionadas();
+    if (!n) return 'Selecciona de 1 a 5 estrellas';
+    if (n <= 2) return `${n} estrella${n === 1 ? '' : 's'} — Reabrirá tu ticket con prioridad alta`;
+    return `${n} estrellas — Confirmará y cerrará tu ticket`;
+  },
+
+  textoCalificacionGuardada() {
+    const r = TicketQuery.data?.latest_rating;
+    if (!r) return '';
+    const estrellas = '★'.repeat(r.stars) + '☆'.repeat(Math.max(0, 5 - r.stars));
+    const base = `Tu calificación: ${estrellas} (${r.stars}/5)`;
+    return r.comment ? `${base}\nComentario: ${r.comment}` : base;
   },
 
   async aceptarSolucion() {
@@ -365,17 +410,33 @@ export default {
     }
   },
 
-  async confirmarCierre() {
-    await this.cambiarEstado('CLOSED', 'Cierre confirmado por el colaborador', 'Has confirmado el cierre definitivo del ticket.');
-  },
-
-  abrirReabrir() {
-    resetWidget('InputMotivoReabrir', true);
-    showModal(ModalReabrir.name);
-  },
-
-  async confirmarReabrir() {
-    const motivo = (InputMotivoReabrir.text || '').trim() || 'El incidente persiste luego de la solución';
-    await this.cambiarEstado('REOPENED', motivo, 'Tu ticket fue reabierto para revisión de soporte.', ModalReabrir.name);
+  async enviarCalificacion() {
+    const stars = this.estrellasSeleccionadas();
+    if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+      showAlert('Elige una calificación de 1 a 5 estrellas.', 'warning');
+      return;
+    }
+    const comment = (InputComentarioRating.text || '').trim();
+    if (comment.length > 1000) {
+      showAlert('El comentario no puede superar los 1000 caracteres.', 'warning');
+      return;
+    }
+    try {
+      const res = await this.ejecutar(CalificarQuery, {
+        id: this.ticketId(),
+        body: { stars, comment: comment || null },
+      });
+      await storeValue('calificacionEstrellas', 0);
+      resetWidget('InputComentarioRating', true);
+      if (res?.rating?.outcome === 'CLOSED') {
+        showAlert('¡Gracias! Cerramos tu ticket.', 'success');
+      } else {
+        showAlert('Reabrimos tu ticket con prioridad alta.', 'info');
+      }
+      await this.cargar();
+    } catch (e) {
+      if (this.esCodigo(CalificarQuery, 401)) return Sesion.expulsar('Tu sesión expiró. Vuelve a iniciar sesión.');
+      showAlert(this.detalle(CalificarQuery, 'No pudimos registrar tu calificación.'), 'error');
+    }
   },
 };

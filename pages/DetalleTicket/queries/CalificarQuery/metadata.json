@@ -1,6 +1,6 @@
 {
-  "gitSyncId": "6aeb2fec668f2711775d68e9_a7848ba4-7515-4bd3-b776-6b337ba062da",
-  "id": "DetalleTicket_CambiarEstadoQuery",
+  "gitSyncId": "6aeb2fec668f2711775d68e9_e594349a-b074-49af-95d5-e553df0f052a",
+  "id": "DetalleTicket_CalificarQuery",
   "pluginId": "restapi-plugin",
   "pluginType": "API",
   "unpublishedAction": {
@@ -11,7 +11,7 @@
           "value": "application/json"
         }
       ],
-      "body": "{{this.params.body}}\n\n",
+      "body": "{{this.params.body}}",
       "bodyFormData": [],
       "encodeParamsToggle": true,
       "formData": {
@@ -23,10 +23,10 @@
           "value": "Bearer {{appsmith.store.accessToken}}"
         }
       ],
-      "httpMethod": "PATCH",
+      "httpMethod": "POST",
       "httpVersion": "HTTP11",
       "paginationType": "NONE",
-      "path": "/tickets/{{this.params.id}}/status",
+      "path": "/tickets/{{this.params.id}}/rating",
       "pluginSpecifiedTemplates": [
         {
           "value": true
@@ -53,7 +53,7 @@
         "key": "body"
       }
     ],
-    "name": "CambiarEstadoQuery",
+    "name": "CalificarQuery",
     "pageId": "DetalleTicket",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false

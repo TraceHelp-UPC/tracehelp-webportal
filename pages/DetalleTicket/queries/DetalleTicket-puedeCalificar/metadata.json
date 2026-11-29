@@ -1,6 +1,6 @@
 {
-  "gitSyncId": "6aeb2fec668f2711775d68e9_c2087319-04f0-4ee3-ace8-d4d60d1e8e3c",
-  "id": "DetalleTicket_DetalleTicket.abrirReabrir",
+  "gitSyncId": "6aeb2fec668f2711775d68e9_02534fb6-4415-456c-a66a-826b24d618a9",
+  "id": "DetalleTicket_DetalleTicket.puedeCalificar",
   "pluginId": "js-plugin",
   "pluginType": "JS",
   "unpublishedAction": {
@@ -22,8 +22,8 @@
         "key": "body"
       }
     ],
-    "fullyQualifiedName": "DetalleTicket.abrirReabrir",
-    "name": "abrirReabrir",
+    "fullyQualifiedName": "DetalleTicket.puedeCalificar",
+    "name": "puedeCalificar",
     "pageId": "DetalleTicket",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false

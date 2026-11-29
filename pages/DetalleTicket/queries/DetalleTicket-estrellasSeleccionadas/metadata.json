@@ -1,6 +1,6 @@
 {
-  "gitSyncId": "6aeb2fec668f2711775d68e9_56d11de5-53e0-4c88-b64c-cfb6dbc11a43",
-  "id": "DetalleTicket_DetalleTicket.confirmarReabrir",
+  "gitSyncId": "6aeb2fec668f2711775d68e9_02a32f79-d681-4906-a45c-7e0456510fef",
+  "id": "DetalleTicket_DetalleTicket.estrellasSeleccionadas",
   "pluginId": "js-plugin",
   "pluginType": "JS",
   "unpublishedAction": {
@@ -22,8 +22,8 @@
         "key": "body"
       }
     ],
-    "fullyQualifiedName": "DetalleTicket.confirmarReabrir",
-    "name": "confirmarReabrir",
+    "fullyQualifiedName": "DetalleTicket.estrellasSeleccionadas",
+    "name": "estrellasSeleccionadas",
     "pageId": "DetalleTicket",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false
