@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6aeb2fec668f2711775d68e9_9788be3d-d8a3-48f8-a15b-9e4ea3d673a8",
+  "id": "DiagnosticoAutoservicio_Notificaciones",
+  "unpublishedCollection": {
+    "name": "Notificaciones",
+    "pageId": "DiagnosticoAutoservicio",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

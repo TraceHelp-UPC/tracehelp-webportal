@@ -1,0 +1,47 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "isLoading": false,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "needsErrorInfo": false,
+  "parentColumnSpace": 6.8,
+  "parentId": "d2d4f1d110",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "version": 1,
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "alignWidget": "LEFT",
+  "bottomRow": 20,
+  "topRow": 16,
+  "leftColumn": 1,
+  "rightColumn": 63,
+  "defaultSwitchState": "{{Notificaciones.prefEmail()}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "defaultSwitchState"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "dynamicHeight": "FIXED",
+  "inputType": "SWITCH",
+  "isDirty": false,
+  "isDisabled": false,
+  "isVisible": true,
+  "isSwitchedOn": false,
+  "key": "9271bb22fe",
+  "label": "Por correo electrónico",
+  "labelPosition": "Left",
+  "labelTextSize": "0.875rem",
+  "type": "SWITCH_WIDGET",
+  "widgetId": "3ef2d44a25",
+  "widgetName": "SwNotifEmail"
+}

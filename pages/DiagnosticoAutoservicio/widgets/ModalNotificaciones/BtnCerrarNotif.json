@@ -1,0 +1,37 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "#475569",
+  "buttonVariant": "TERTIARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "cross",
+  "iconSize": 20,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "59ed0f4c7c",
+  "leftColumn": 60,
+  "minWidth": 50,
+  "needsErrorInfo": false,
+  "onClick": "{{closeModal(ModalNotificaciones.name);}}",
+  "parentId": "f143af5ed5",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "topRow": 1,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "982b8d3362",
+  "widgetName": "BtnCerrarNotif"
+}

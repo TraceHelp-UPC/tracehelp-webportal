@@ -48,6 +48,10 @@
     {
       "id": "DetalleTicket",
       "isDefault": false
+    },
+    {
+      "id": "DiagnosticoAutoservicio",
+      "isDefault": false
     }
   ],
   "unpublishedAppLayout": {

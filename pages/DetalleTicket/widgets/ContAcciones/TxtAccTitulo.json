@@ -11,6 +11,9 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "text"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -34,7 +37,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 61,
   "shouldTruncate": false,
-  "text": "Estado de tu solicitud",
+  "text": "{{DetalleTicket.tituloAcciones()}}",
   "textAlign": "LEFT",
   "textColor": "#0F172A",
   "topRow": 1,

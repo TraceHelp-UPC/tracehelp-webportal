@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "6aeb2fec668f2711775d68e9_7b05ad31-c9d3-4449-bf6b-61d6cc846419",
+  "id": "ReportarProblema_Notificaciones",
+  "unpublishedCollection": {
+    "name": "Notificaciones",
+    "pageId": "ReportarProblema",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

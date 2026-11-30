@@ -37,7 +37,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 61,
   "shouldTruncate": false,
-  "text": "{{DetalleTicket.tieneAutoservicio() ? 'Revisa la solución sugerida y cuéntanos si resolvió tu problema.' : DetalleTicket.estaResuelto() ? 'Tu incidente fue resuelto. Confirma el cierre o reábrelo si el problema persiste.' : 'Aquí aparecerán las acciones disponibles cuando tu ticket tenga una solución.'}}",
+  "text": "{{DetalleTicket.textoAyudaAcciones()}}",
   "textAlign": "LEFT",
   "textColor": "#64748B",
   "topRow": 5,

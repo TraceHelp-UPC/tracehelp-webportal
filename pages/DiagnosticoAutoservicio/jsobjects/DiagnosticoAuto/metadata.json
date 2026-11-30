@@ -1,0 +1,20 @@
+{
+  "gitSyncId": "6aeb2fec668f2711775d68e9_421e956d-0358-4a48-811c-4393be2a7303",
+  "id": "DiagnosticoAutoservicio_DiagnosticoAuto",
+  "unpublishedCollection": {
+    "name": "DiagnosticoAuto",
+    "pageId": "DiagnosticoAutoservicio",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "_intentos",
+        "value": "0"
+      },
+      {
+        "name": "_sondeando",
+        "value": "false"
+      }
+    ]
+  }
+}

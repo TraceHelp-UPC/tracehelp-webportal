@@ -1,0 +1,46 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 46,
+  "boxShadow": "none",
+  "buttonColor": "#16A34A",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{AceptarAutoservicioQuery.isLoading || RechazarAutoservicioQuery.isLoading}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "t52ju204zj",
+  "leftColumn": 2,
+  "minWidth": 120,
+  "needsErrorInfo": false,
+  "onClick": "{{DiagnosticoAuto.aceptar();}}",
+  "parentColumnSpace": 17.9375,
+  "parentId": "2me7lk3szv",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 30,
+  "text": "Esto resolvió mi problema",
+  "topRow": 41,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "aks3nvjkum",
+  "widgetName": "BtnAceptarSolucion"
+}

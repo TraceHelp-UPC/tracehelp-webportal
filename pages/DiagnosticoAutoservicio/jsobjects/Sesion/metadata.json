@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6aeb2fec668f2711775d68e9_b87eb83b-d07b-4559-ab2b-7801484650c3",
+  "id": "DiagnosticoAutoservicio_Sesion",
+  "unpublishedCollection": {
+    "name": "Sesion",
+    "pageId": "DiagnosticoAutoservicio",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "ROL_DE_ESTA_APP",
+        "value": "'PORTAL'"
+      }
+    ]
+  }
+}
