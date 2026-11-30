@@ -47,7 +47,7 @@
     ],
     "name": "TicketQuery",
     "pageId": "DiagnosticoAutoservicio",
-    "runBehaviour": "MANUAL",
+    "runBehaviour": "AUTOMATIC",
     "userSetOnLoad": false
   }
 }
